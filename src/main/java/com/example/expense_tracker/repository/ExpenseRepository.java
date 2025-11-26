@@ -1,0 +1,13 @@
+package com.example.expense_tracker.repository;
+
+import com.example.expense_tracker.model.Expense;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface ExpenseRepository extends JpaRepository<Expense, Long> {
+    List<Expense> findByUserId(Long userId);
+    List<Expense> findByCategoryId(Long categoryId);
+    List<Expense> findByDateBetween(LocalDate start, LocalDate end);
+}
